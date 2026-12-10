@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "OFFSET starts at degree zero and FORMULA states a(0) = 1. Lean constantCoeff is the coefficient at that zero index.",
+      "clause": "normalized-integer-series",
+      "conclusion": "The coefficient referred to in the parity conclusion is taken from that same normalized series. The normalization itself is a defining obligation.",
+      "definitions": "The term a(n) is the integer coefficient in degree n of A. The formal variable does not require a real or complex analytic domain.",
+      "dependencies": "Mathlib supplies PowerSeries over the integers and constantCoeff. The fixed upstream generating_equation certifies that the joint domain is inhabited.",
+      "hypotheses": "The constant term is exactly one. In Lean the assertion constantCoeff A = 1 precedes the separate fixed-point requirement.",
+      "nonvacuity": "The fixed generatingSeries has constant coefficient one and satisfies the coefficientwise equation by generating_equation.",
+      "quantifiers": "The arbitrary A ranges over integer formal power series. Together with the fixed-point hypothesis, this range captures the uniquely specified OEIS series.",
+      "scope_and_credit": "The sequence definition and constant term are from NAME and FORMULA of the entry credited to Paul D. Hanna. TrureTuring formalizes the defining series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the input coefficient is one. When the input m is zero, Lean divides zero by a positive power of three, giving zero as the README specifies.",
+      "clause": "coefficientwise-strip-three",
+      "conclusion": "The equality forces the nth term to be the exact stripped coefficient. It determines the series from the normalization via the degree shift.",
+      "definitions": "For nonzero m, division by 3 to the exponent padicValInt 3 m removes every factor of three. The cube and multiplication by X produce the nested sum in FORMULA.",
+      "dependencies": "The target uses coeff, PowerSeries.mk, X and padicValInt from Mathlib. The fixed module spells out the same operation as strip3 and strip3Series.",
+      "hypotheses": "The second hypothesis fixes A to the coefficientwise transform of one plus X times A cubed, with the normalization supplied by the preceding hypothesis.",
+      "nonvacuity": "The cited generating_equation satisfies this exact fixed-point hypothesis, and generating_unique identifies all normalized fixed points with the constructed series.",
+      "quantifiers": "PowerSeries.mk specifies one coefficient for every natural index. For positive n the recurrence on a(n) uses only indices strictly below n.",
+      "scope_and_credit": "This is the full recurrence in OEIS A378578 NAME and FORMULA. The auxiliary boundary convention at zero agrees with the formal operation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0, the binomial is one, the denominator is one, and the normalization makes the coefficient one. At positive n, the cited exact quotient identity applies.",
+      "clause": "universal-ternary-catalan-parity",
+      "conclusion": "Lean equality of the remainders modulo two expresses exactly the positive parity congruence in COMMENTS for the integer coefficient and the exact quotient.",
+      "definitions": "The Catalan term uses Nat.choose with upper argument 3 times n and lower argument n, divided by 2 times n plus one in Nat, then cast to Int for the remainder.",
+      "dependencies": "generating_unique supplies the identification with generatingSeries, ternary_catalan_div checks the positive-index quotient, and hanna_conjecture supplies the universal parity result.",
+      "hypotheses": "The compared coefficient comes from the normalized fixed point. No positive-index restriction or additional assumption is imposed on the parity claim.",
+      "nonvacuity": "The normalized defining series exists. The fixed upstream hanna_conjecture gives the remainder equality on its coefficients for every natural number.",
+      "quantifiers": "COMMENTS says for n >= 0. The target quantifies over every n : ℕ after the two defining hypotheses on A.",
+      "scope_and_credit": "This clause is Hanna’s COMMENTS conjecture and the fixed TrureTuring declaration proves it. The EXAMPLE run-length observations are separate source items.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c84e2747d29ccc38353e6fef851be0cf57f04d99f5628c9cd5afb06478d4e257",
+  "repository": "lean4human/L4H-20261210-114652-42B3-hanna-a378578-ternary-catalan-parity",
+  "reviewer_operation": "site-review-XMyhZvKsEynLnLgMXezyNfJRiYJprioCmvRywQOpI0M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README statement and assumptions cover the normalized integer series, the full coefficientwise rule and the universal parity conclusion. The clauses below cover all three obligations. OEIS A378578 NAME, OFFSET and FORMULA supply the definition and COMMENTS supplies the conjecture. The two observations under EXAMPLE have distinct source coordinates and are tracked separately.",
+  "source_digest": "4b5a0b611fd44de4e3b13f85a2d49945705edf1ad2e49e0f223d4ef430052a11",
+  "target_id": "proposition"
+}

@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the ordinary generating series for OEIS A378578. Its constant term is $a(0)=1$.",
+      "id": "normalized-integer-series",
+      "lean_fragment": "∀ A : PowerSeries ℤ,\n    constantCoeff A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is obtained by removing all factors of $3$ from each coefficient of $1+xA(x)^3$. Precisely, if $m=[x^n](1+xA(x)^3)$ is nonzero, then $a(n)=m/3^{v_3(m)}$, where $v_3(m)$ is the exponent of $3$ in $m$. A zero coefficient stays zero. For $n\\ge 1$, the coefficient on the right depends only on $a(0),\\ldots,a(n-1)$, so the rule determines the series recursively.",
+      "id": "coefficientwise-strip-three",
+      "lean_fragment": "A = PowerSeries.mk (fun n =>\n      let m := coeff n (1 + X * A ^ 3)\n      m / 3 ^ padicValInt 3 m) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every nonnegative integer $n$, the coefficient $a(n)$ has the same parity as the $n$th ternary Catalan number\n$$\n\\frac{1}{2n+1}\\binom{3n}{n}.\n$$\nThe quotient is exact.",
+      "id": "universal-ternary-catalan-parity",
+      "lean_fragment": "∀ n : ℕ, coeff n A % 2 = ((Nat.choose (3 * n) n / (2 * n + 1) : ℕ) : ℤ) % 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-41615d8b545d0893e0df9085adad5cd076e151e4",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement specifies the integer formal power series by its normalization and coefficient rule, then compares the corresponding remainders modulo two at every natural index, including zero.",
+      "credit": "Paul D. Hanna is credited on OEIS A378578, whose COMMENTS state the conjecture. The fixed TrureTuring module constructs the series, proves uniqueness and proves the parity assertion.",
+      "motivation": "The recurrence defines a power series by removing every factor of three from each coefficient. The conjecture asks whether its entire coefficient sequence has the same parity as the ternary Catalan sequence.",
+      "statement": "Show that for every nonnegative integer $n$, the coefficient $a(n)$ has the same parity as the $n$th ternary Catalan number\n$$\n\\frac{1}{2n+1}\\binom{3n}{n}.\n$$\nThe quotient is exact.",
+      "title": "Hanna’s OEIS A378578 conjecture on ternary Catalan parity"
+    },
+    "zh": {
+      "contribution": "Lean 用常数项和逐项递推刻画整数形式幂级数，并对包括零在内的每个自然数下标比较两边模二的余数。",
+      "credit": "OEIS A378578 条目署名 Paul D. Hanna，COMMENTS 栏给出猜想。固定版本的 TrureTuring 模块构造该级数，证明其唯一性并证明全部指标上的奇偶性结论。",
+      "motivation": "这个递推逐项除去系数中的全部因子三。猜想问的是，结果的整个系数序列是否与三元卡特兰数列逐项同奇偶。",
+      "statement": "证明对每个非负整数 $n$，系数 $a(n)$ 与第 $n$ 个三元卡特兰数\n$$\n\\frac{1}{2n+1}\\binom{3n}{n}\n$$\n具有相同的奇偶性。这里的商是整数。",
+      "title": "Hanna 的 OEIS A378578 三元卡特兰数奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-114652-42B3-hanna-a378578-ternary-catalan-parity",
+  "review_scope": {
+    "boundary_cases": "At n = 0 the normalization and the exact quotient both give one. If a coefficient to be stripped is zero, the integer formula gives zero since the power of three is positive.",
+    "correspondence": {
+      "conclusion": "For every natural index, the coefficient and the exact ternary Catalan quotient have the same remainder modulo two. The quotient is formed in natural numbers and then coerced to integers.",
+      "correspondence": "The OEIS cubic recurrence uses triples of nonnegative indices summing to n−1. This is exactly the nth coefficient of the shifted cube at positive n. The fixed point is inhabited and unique by the cited declarations.",
+      "definitions": "The formal variable X marks the degree, and coeff n extracts the coefficient. The three-adic valuation supplies exactly the power of three to divide out from each nonzero integer coefficient.",
+      "hypotheses": "The target assumes a formal series with integer coefficients, constant coefficient one, and equality with the result of applying the strip-three rule coefficient by coefficient to one plus X times its cube.",
+      "reviewer": "site-review-XMyhZvKsEynLnLgMXezyNfJRiYJprioCmvRywQOpI0M",
+      "scope": "The target is the single parity conjecture in COMMENTS. The two run-length statements in EXAMPLE have their own source locations. The AUTHOR date belongs to the entry.",
+      "source_statement": "OEIS A378578 COMMENTS proposes parity agreement at each index n at least zero. NAME and FORMULA specify the integer series and its normalization, and OFFSET starts the sequence at zero."
+    },
+    "dependencies": "The target imports Mathlib for formal series, valuations, binomial coefficients and arithmetic. The fixed TrureTuring declarations establish existence, uniqueness, exact quotient correspondence and parity.",
+    "domains": "The coefficients and the coefficientwise stripping live over the integers. The indices and the binomial quotient live over the natural numbers, including zero as the first index.",
+    "nonvacuity": "The fixed upstream generating_equation supplies a witness with both hypotheses, and generating_unique identifies any other witness with it. The implications thus describe the OEIS series.",
+    "preparer": "site-publication-41615d8b545d0893e0df9085adad5cd076e151e4",
+    "reviewer": "site-review-XMyhZvKsEynLnLgMXezyNfJRiYJprioCmvRywQOpI0M",
+    "source_sha256": "4b5a0b611fd44de4e3b13f85a2d49945705edf1ad2e49e0f223d4ef430052a11",
+    "target_digest": "e24feca027f543f8b4ad286fea30cf65c86f78fe8fe5738c31ed843abd721d35"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A378578, COMMENTS, “Conjecture: a(n) == binomial(3*n,n)/(2*n+1) (mod 2) for n >= 0.” The generating equation and initial index are in NAME, OFFSET, and FORMULA.",
+    "path": "README.md",
+    "prior_credit": "OEIS A378578 credits Paul D. Hanna and presents the parity assertion as a conjecture. TrureTuring proves the congruence for every natural-number index in hanna_conjecture at revision 1161e97e2525bf5f234321685d4420c8c52f30a4. The same module constructs the defining series and proves its uniqueness.",
+    "revision": "41615d8b545d0893e0df9085adad5cd076e151e4",
+    "sha256": "4b5a0b611fd44de4e3b13f85a2d49945705edf1ad2e49e0f223d4ef430052a11"
+  },
+  "source_digest": "4b5a0b611fd44de4e3b13f85a2d49945705edf1ad2e49e0f223d4ef430052a11",
+  "sources": {
+    "README.md": {
+      "sha256": "4b5a0b611fd44de4e3b13f85a2d49945705edf1ad2e49e0f223d4ef430052a11"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    constantCoeff A = 1 →\n    A = PowerSeries.mk (fun n =>\n      let m := coeff n (1 + X * A ^ 3)\n      m / 3 ^ padicValInt 3 m) →\n    ∀ n : ℕ, coeff n A % 2 = ((Nat.choose (3 * n) n / (2 * n + 1) : ℕ) : ℤ) % 2\n",
+    "state": "preparing",
+    "target_digest": "e24feca027f543f8b4ad286fea30cf65c86f78fe8fe5738c31ed843abd721d35"
+  },
+  "target_id": "proposition"
+}
