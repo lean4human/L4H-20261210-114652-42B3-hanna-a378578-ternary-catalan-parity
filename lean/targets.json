@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-114652-42B3-hanna-a378578-ternary-catalan-parity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that for every nonnegative integer $n$, the coefficient $a(n)$ has the same parity as the $n$th ternary Catalan number\n$$\n\\frac{1}{2n+1}\\binom{3n}{n}.\n$$\nThe quotient is exact.",
+          "title": "Hanna’s OEIS A378578 conjecture on ternary Catalan parity",
+          "value": "The conjecture identifies the entire generating series modulo $2$ with the ternary Catalan series modulo $2$, even though the recurrence removes powers of $3$ at every coefficient."
+        },
+        "zh": {
+          "statement": "证明对每个非负整数 $n$，系数 $a(n)$ 与第 $n$ 个三元卡特兰数\n$$\n\\frac{1}{2n+1}\\binom{3n}{n}\n$$\n具有相同的奇偶性。这里的商是整数。",
+          "title": "Hanna 的 OEIS A378578 三元卡特兰数奇偶性猜想",
+          "value": "数列的递推逐项除去因子 $3$，而这条猜想刻画了整个级数模 $2$ 的结果，断言它与三元卡特兰数的生成级数模 $2$ 相同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A378578, COMMENTS, “Conjecture: a(n) == binomial(3*n,n)/(2*n+1) (mod 2) for n >= 0.” The generating equation and initial index are in NAME, OFFSET, and FORMULA.",
+        "path": "README.md",
+        "prior_credit": "OEIS A378578 credits Paul D. Hanna and presents the parity assertion as a conjecture. TrureTuring proves the congruence for every natural-number index in hanna_conjecture at revision 1161e97e2525bf5f234321685d4420c8c52f30a4. The same module constructs the defining series and proves its uniqueness.",
+        "revision": "41615d8b545d0893e0df9085adad5cd076e151e4",
+        "sha256": "4b5a0b611fd44de4e3b13f85a2d49945705edf1ad2e49e0f223d4ef430052a11"
+      },
+      "state": "preparing",
+      "target_digest": "e24feca027f543f8b4ad286fea30cf65c86f78fe8fe5738c31ed843abd721d35"
+    }
+  }
 }
